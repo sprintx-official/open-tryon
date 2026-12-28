@@ -1,0 +1,23 @@
+[
+  {
+    "id": "white_tshirt",
+    "name": "White T-shirt",
+    "file": "white_tshirt.jpg",
+    "photo_type": "flat-lay",
+    "category": "tops"
+  },
+  {
+    "id": "black_tshirt",
+    "name": "Black T-shirt",
+    "file": "black_tshirt.jpg",
+    "photo_type": "flat-lay",
+    "category": "tops"
+  },
+  {
+    "id": "plaid_shirt",
+    "name": "Plaid shirt",
+    "file": "plaid_shirt.jpg",
+    "photo_type": "flat-lay",
+    "category": "tops"
+  }
+]
