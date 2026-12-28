@@ -2,7 +2,7 @@
 
 Works on a GPU (Kaggle, Colab) and, slowly, on a CPU.
 
-    python leffa_run.py --leffa third_party/Leffa --people inputs/person \
+    python spikes/leffa_run.py --leffa third_party/Leffa --people inputs/person \
         --garment inputs/garment/white_tshirt.jpg --out outputs_leffa
 
 Output: one image per photo (768x1024, the model's native size), a before/after

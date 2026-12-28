@@ -1,7 +1,7 @@
 """Place glasses or a cap on a face. A flat 2D overlay, not an AI model.
 
-    .venv/bin/python accessories.py glasses inputs/person/02_warm_wall_man.jpg
-    .venv/bin/python accessories.py cap inputs/person/02_warm_wall_man.jpg
+    .venv/bin/python spikes/accessories.py glasses inputs/person/02_warm_wall_man.jpg
+    .venv/bin/python spikes/accessories.py cap inputs/person/02_warm_wall_man.jpg
 
 It suits front-facing photos. Turned or tilted heads will look wrong.
 """
@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def load(path):

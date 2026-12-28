@@ -1,7 +1,7 @@
 """Put a shirt on each person photo with CatVTON, on CPU, and time it.
 
-    .venv/bin/python tryon.py                      # all photos in inputs/person
-    .venv/bin/python tryon.py --only 01 --steps 20 # one photo, quicker
+    .venv/bin/python spikes/catvton_cpu.py                      # all photos in inputs/person
+    .venv/bin/python spikes/catvton_cpu.py --only 01 --steps 20 # one photo, quicker
 
 Results go to outputs/: one image per photo, a before/after sheet and timings.csv.
 """
@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "third_party" / "CatVTON"))
 
 import torch

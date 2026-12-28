@@ -3,7 +3,7 @@
 Groq only identifies the garment type. The advice itself comes from the fixed
 table below, so it cannot drift between runs.
 
-Usage: GROQ_API_KEY=... python3 capture_guide.py inputs/garment/white_tshirt.jpg
+Usage: GROQ_API_KEY=... python3 spikes/capture_guide.py inputs/garment/white_tshirt.jpg
 """
 import base64
 import json
@@ -69,7 +69,7 @@ def advise(kind):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: python3 capture_guide.py <garment image>")
+        sys.exit("usage: python3 spikes/capture_guide.py <garment image>")
     if not os.environ.get("GROQ_API_KEY"):
         sys.exit("Set GROQ_API_KEY first.")
     try:
