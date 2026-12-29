@@ -1,0 +1,16 @@
+{
+  "name": "express-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@open-tryon/core": "workspace:*",
+    "@open-tryon/express": "workspace:*",
+    "@open-tryon/gemini": "workspace:*",
+    "@open-tryon/openai": "workspace:*",
+    "express": "^5.0.0",
+    "@open-tryon/openrouter": "workspace:*"
+  }
+}

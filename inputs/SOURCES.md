@@ -18,3 +18,6 @@ All from Unsplash, under the [Unsplash License](https://unsplash.com/license). U
 - `garment/orange_jacket.jpg`: Tobias Tullius, https://unsplash.com/photos/brown-bomber-jacket-on-hanger-Fg15LdqpWrs
 - `accessory/glasses.jpg`: Jake, https://unsplash.com/photos/a-pair-of-glasses-sitting-on-top-of-a-table-2wBcRIWGVM8
 - `accessory/cap.jpg`: personalgraphic.com, https://unsplash.com/photos/a-white-baseball-cap-on-a-gray-background-ozdzzeBu4Go
+- `garment/white_hoodie.jpg` (cropped): "White hoodie and distressed jeans", https://unsplash.com/photos/white-hoodie-and-distressed-jeans-kJXGTOY1wLQ
+- `garment/grey_joggers.jpg`: "Person wearing grey sweatpants and sneakers", https://unsplash.com/photos/person-wearing-grey-sweatpants-and-sneakers-D0eeGzigQ2k
+- `garment/black_jeans.jpg`: "Folded black denim jeans", https://unsplash.com/photos/a-pair-of-black-jeans-sitting-on-top-of-a-white-floor-h6PKsr0wDH4

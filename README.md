@@ -4,7 +4,12 @@ Virtual try-on web page behind a swappable provider. Upload a photo, pick a shir
 
 Provider #1 is [FASHN VTON v1.5](https://github.com/fashn-AI/fashn-vton-1.5) (Apache-2.0, free) on a Colab GPU. A paid API plugs into the same interface later.
 
-## Layout
+## Two parts
+
+- **Python demo** (this folder): the FASHN try-on page that runs on a Colab GPU.
+- **TypeScript SDK** in [`sdk/`](sdk): npm packages for Gemini (Nano Banana) and OpenAI image providers, with Express, Next.js and NestJS adapters. See [sdk/README.md](sdk/README.md).
+
+## Layout (Python demo)
 
 ```
 tryon/               the library: no web code in here
