@@ -1,4 +1,4 @@
-# 0002: FASHN VTON v1.5 as provider #1
+# 0002: FASHN VTON v1.5 as provider #1 (superseded by [0003](0003-openai-first-no-colab.md))
 
 **Decision.** Use FASHN VTON v1.5 as the default provider.
 

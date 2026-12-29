@@ -67,7 +67,7 @@ class JobQueue:
                 tryon(person, garment, category=job["category"], photo_type=job["photo_type"]).save(job["result"], format="PNG")
                 job["state"] = "done"
             except Exception as e:
-                job["state"], job["error"] = "error", f"{type(e).__name__}: {e}"
+                job["state"], job["error"] = "error", str(e) if isinstance(e, ProviderError) else f"{type(e).__name__}: {e}"
             job["finished"] = time.time()
 
     def _cleanup(self):

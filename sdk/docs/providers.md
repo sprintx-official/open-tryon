@@ -11,6 +11,19 @@ interface TryOnProvider {
 
 Each provider reads and manages **its own** API key. The handler and adapters never see it.
 
+**Provider #1 is OpenAI.** Any other model (Nano Banana, FASHN, a future API) plugs into this same interface and takes the same place: write a factory that returns a `TryOnProvider` and pass it to `createTryOnHandler`. Nothing else changes.
+
+## OpenAI (ChatGPT image models): provider #1
+
+```ts
+import { createOpenAIProvider } from "@open-tryon/openai";
+createOpenAIProvider({ apiKey, model: "gpt-image-2.6-sunburst", size: "1024x1536", quality: "medium" });
+```
+
+- Key: `apiKey` option or `OPENAI_API_KEY`. The OpenAI account may need organisation verification for image models.
+- Model names change and old ones are retired. Check OpenAI's docs and pass `model`.
+- Uses the Images edits endpoint with both photos. Sends both photos to OpenAI.
+
 ## Gemini (Nano Banana)
 
 ```ts
@@ -22,17 +35,6 @@ createGeminiProvider({ apiKey, model: "gemini-2.5-flash-image", timeoutMs: 90_00
 - Model names change. The default is `gemini-2.5-flash-image`; check Google's docs for newer Nano Banana models and pass `model`.
 - Free-tier quota for image models has been reported as zero. Expect to need billing.
 - Sends both photos to Google.
-
-## OpenAI (ChatGPT image models)
-
-```ts
-import { createOpenAIProvider } from "@open-tryon/openai";
-createOpenAIProvider({ apiKey, model: "gpt-image-2.6-sunburst", size: "1024x1536", quality: "medium" });
-```
-
-- Key: `apiKey` option or `OPENAI_API_KEY`. The OpenAI account may need organisation verification for image models.
-- Model names change and old ones are retired. Check OpenAI's docs and pass `model`.
-- Uses the Images edits endpoint with both photos. Sends both photos to OpenAI.
 
 ## OpenRouter (many models, one key)
 

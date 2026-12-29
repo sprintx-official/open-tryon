@@ -4,7 +4,7 @@ Virtual try-on web page behind a swappable provider. Python, FastAPI, one HTML p
 
 ## SDK (`sdk/`)
 
-TypeScript, pnpm workspace, packages `core`, `gemini`, `openai`, `express`, `next`, `nestjs`. Same rules as above: one provider contract, each provider owns its key, tests use a fake `fetch` and never call a real API. `cd sdk && pnpm check` before saying work is done. Never publish to npm: releases follow `sdk/docs/publishing.md` with a human approval. Claude cannot generate images, so there is no Claude provider (ADR 0002).
+TypeScript, pnpm workspace, packages `core`, `openai` (provider #1), `gemini`, `openrouter`, `express`, `next`, `nestjs`. Same rules as above: one provider contract, each provider owns its key, tests use a fake `fetch` and never call a real API. `cd sdk && pnpm check` before saying work is done. Never publish to npm: releases follow `sdk/docs/publishing.md` with a human approval. Claude cannot generate images, so there is no Claude provider (ADR 0002).
 
 ## Layout
 
@@ -15,6 +15,7 @@ TypeScript, pnpm workspace, packages `core`, `gemini`, `openai`, `express`, `nex
 ## Rules
 
 - Providers: one function in, one image out (ADR 0001). Each provider reads its own credentials from env vars. Follow `docs/adding-a-provider.md`.
+- Provider #1 is OpenAI. Other models (Nano Banana, FASHN) plug into the same interface (ADR 0003).
 - Check the licence before adding a model. Do not use CatVTON or Leffa for anything commercial (ADR 0002).
 - Never put API keys, tokens or real user photos in code, tests, logs or commits. Tests use the mock provider or a fake client and make no network calls.
 - No new dependency without asking.
@@ -23,7 +24,7 @@ TypeScript, pnpm workspace, packages `core`, `gemini`, `openai`, `express`, `nex
 
 ## Run
 
-`DEMO_MOCK=1 python -m web.app` for the page without a GPU. `pytest` for tests.
+`OPENAI_API_KEY=... python -m web.app` for the page (provider #1 is OpenAI). `DEMO_MOCK=1 python -m web.app` runs it with no key. `pytest` for tests.
 
 ## Git and safety
 

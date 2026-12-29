@@ -25,7 +25,8 @@ browser page  ->  web/app.py (routes)  ->  tryon.jobs.JobQueue  ->  provider(per
 
 | name | what | key |
 |---|---|---|
-| `fashn` (default) | FASHN VTON v1.5 on the local GPU. Apache-2.0. About 5 minutes per image on a free T4. | none |
+| `openai` (default, provider #1) | OpenAI image model through the Images edits API. Both photos go to OpenAI. | `OPENAI_API_KEY` |
+| `fashn` | FASHN VTON v1.5 on a local GPU. Optional, not the default. Apache-2.0. Slow on small GPUs. | none |
 | `mock` | Fake result, for tests and for trying the page | none |
 
-Add one by following [adding-a-provider.md](adding-a-provider.md). Why FASHN: [ADR 0002](adr/0002-fashn-as-first-provider.md).
+Add one (Nano Banana, a future API) by following [adding-a-provider.md](adding-a-provider.md). Why OpenAI first: [ADR 0003](adr/0003-openai-first-no-colab.md).

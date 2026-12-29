@@ -2,13 +2,13 @@
 
 TypeScript SDK for virtual try-on. A shopper picks a product, uploads a photo, and gets back an image of themselves wearing it. The image comes from an AI image model you choose.
 
-> **Status: phase 1.** Providers: Gemini (Nano Banana), OpenAI (ChatGPT image models) and OpenRouter (many models, one key). Adapters: Express, Next.js, NestJS. Not published to npm yet (see [docs/publishing.md](docs/publishing.md)).
+> **Status: phase 1.** Provider #1 is OpenAI (ChatGPT image models). Gemini (Nano Banana) and OpenRouter plug into the same interface, and so can any other model (for example FASHN) later. Adapters: Express, Next.js, NestJS. Not published to npm yet (see [docs/publishing.md](docs/publishing.md)).
 
 | Package | What it is |
 |---|---|
 | [`@open-tryon/core`](packages/core) | Provider contract, product handler, photo validation, errors |
+| [`@open-tryon/openai`](packages/openai) | **Provider #1:** OpenAI image provider |
 | [`@open-tryon/gemini`](packages/gemini) | Gemini / Nano Banana provider |
-| [`@open-tryon/openai`](packages/openai) | OpenAI image provider |
 | [`@open-tryon/openrouter`](packages/openrouter) | OpenRouter: many image models with one key |
 | [`@open-tryon/express`](packages/express) | Express router |
 | [`@open-tryon/next`](packages/next) | Next.js App Router route handlers |
@@ -29,11 +29,11 @@ page  ->  adapter (express | next | nestjs)  ->  createTryOnHandler  ->  provide
 ```ts
 import express from "express";
 import { createTryOnHandler, loadImageFile } from "@open-tryon/core";
-import { createGeminiProvider } from "@open-tryon/gemini"; // reads GEMINI_API_KEY
+import { createOpenAIProvider } from "@open-tryon/openai"; // reads OPENAI_API_KEY
 import { tryOnRouter } from "@open-tryon/express";
 
 const handler = createTryOnHandler({
-  provider: createGeminiProvider(),
+  provider: createOpenAIProvider(),
   products: [
     { id: "black-tee", name: "Black T-shirt", category: "tops", thumbnailUrl: "/products/black.jpg", image: () => loadImageFile("./products/black.jpg") },
   ],
@@ -46,11 +46,12 @@ app.listen(3000);
 
 The page calls `GET /api/tryon` for the products and `POST /api/tryon` with `{ productIds, photo }` (one or several products worn together; photo as a data URL). It gets back `{ image, mimeType, provider, elapsedMs }`.
 
-Try it now, no key needed (fake provider):
+Try it now. Without a key it uses a fake provider; with `OPENAI_API_KEY` set it uses OpenAI:
 
 ```
 pnpm install && pnpm build
 node examples/express-example/server.mjs      # http://localhost:3000
+OPENAI_API_KEY=... node examples/express-example/server.mjs                 # provider #1
 TRYON_PROVIDER=gemini GEMINI_API_KEY=... node examples/express-example/server.mjs
 TRYON_PROVIDER=openrouter OPENROUTER_API_KEY=... OPENROUTER_MODEL=qwen/qwen-image-2.1-turbo node examples/express-example/server.mjs
 ```

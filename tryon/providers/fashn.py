@@ -1,4 +1,6 @@
-"""Provider #1: FASHN VTON v1.5 (Apache-2.0 code and weights) on this machine's GPU. Free, no API key."""
+"""Optional provider: FASHN VTON v1.5 (Apache-2.0 code and weights) on a local GPU. Free, no API key, but slow on small GPUs.
+
+Not the default. Needs `fashn_vton` installed and FASHN_WEIGHTS pointing at the downloaded weights."""
 import importlib.util
 import os
 from pathlib import Path
@@ -7,7 +9,7 @@ from .base import ProviderError
 
 
 def _patch_for_t4():
-    """FASHN picks bfloat16 whenever PyTorch says it is 'supported'. On a Colab T4 that is a very slow
+    """FASHN picks bfloat16 whenever PyTorch says it is 'supported'. On a T4 GPU that is a very slow
     emulation (30 steps never finish). Only use bfloat16 on Ampere or newer."""
     spec = importlib.util.find_spec("fashn_vton")
     if not spec or not spec.origin:
@@ -19,7 +21,9 @@ def _patch_for_t4():
 
 
 def make_fashn():
-    weights = os.environ.get("FASHN_WEIGHTS", "/content/fashn-vton-1.5/weights")
+    weights = os.environ.get("FASHN_WEIGHTS")
+    if not weights:
+        raise ProviderError("FASHN_WEIGHTS is not set. Point it at the folder with the FASHN weights.")
     try:
         _patch_for_t4()
         from fashn_vton import TryOnPipeline

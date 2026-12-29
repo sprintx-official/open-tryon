@@ -4,8 +4,8 @@ from PIL import Image
 from tryon.providers import PROVIDERS, ProviderError, load_provider
 
 
-def test_registry_has_fashn_and_mock():
-    assert {"fashn", "mock"} <= set(PROVIDERS)
+def test_registry_has_openai_fashn_and_mock():
+    assert {"openai", "fashn", "mock"} <= set(PROVIDERS)
 
 
 def test_unknown_provider_is_rejected(monkeypatch):

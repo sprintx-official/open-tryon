@@ -9,12 +9,12 @@ import { tryOnRouter } from "@open-tryon/express";
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 const providers = {
-  mock: () => createMockProvider({ delayMs: 3000 }),
-  gemini: () => createGeminiProvider({ model: process.env.GEMINI_MODEL }),
   openai: () => createOpenAIProvider({ model: process.env.OPENAI_MODEL, quality: process.env.OPENAI_QUALITY }),
+  gemini: () => createGeminiProvider({ model: process.env.GEMINI_MODEL }),
+  mock: () => createMockProvider({ delayMs: 3000 }),
   openrouter: () => createOpenRouterProvider({ model: process.env.OPENROUTER_MODEL }),
 };
-const name = process.env.TRYON_PROVIDER ?? "mock";
+const name = process.env.TRYON_PROVIDER ?? (process.env.OPENAI_API_KEY ? "openai" : "mock");
 if (!providers[name]) {
   console.error(`Unknown TRYON_PROVIDER "${name}". Use one of: ${Object.keys(providers).join(", ")}`);
   process.exit(1);

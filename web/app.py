@@ -1,7 +1,7 @@
 """The web app: routes only. Logic lives in the `tryon` package.
 
-Run on Colab (GPU):    python -m web.app
-Run locally (no GPU):  DEMO_MOCK=1 python -m web.app
+Run with OpenAI:       OPENAI_API_KEY=... python -m web.app
+Run without a key:     DEMO_MOCK=1 python -m web.app
 
   GET  /                  the page
   GET  /api/garments      shirts the page offers
