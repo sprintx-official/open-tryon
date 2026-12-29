@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "composite": false,
+    "isolatedModules": true,
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "types": [
+      "node"
+    ],
+    "noEmit": true,
+    "paths": {
+      "@open-tryon/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@open-tryon/gemini": [
+        "./packages/gemini/src/index.ts"
+      ],
+      "@open-tryon/openai": [
+        "./packages/openai/src/index.ts"
+      ],
+      "@open-tryon/express": [
+        "./packages/express/src/index.ts"
+      ],
+      "@open-tryon/next": [
+        "./packages/next/src/index.ts"
+      ],
+      "@open-tryon/nestjs": [
+        "./packages/nestjs/src/index.ts"
+      ],
+      "@open-tryon/openrouter": [
+        "./packages/openrouter/src/index.ts"
+      ]
+    }
+  }
+}

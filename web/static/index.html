@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it on</title>
+<style>
+  :root { --ink:#1b1b1f; --mute:#6b6b76; --line:#e4e4ea; --bg:#f7f7f9; --accent:#1f4bff; --bad:#b3261e; --good:#1a7f37; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:28px; margin:8px 0 4px; }
+  p.lead { color:var(--mute); margin:0 0 20px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  ul.tips { margin:0; padding-left:20px; color:var(--mute); }
+  .drop { display:block; border:2px dashed var(--line); border-radius:12px; padding:24px; text-align:center; cursor:pointer; color:var(--mute); }
+  .drop:hover, .drop:focus-within { border-color:var(--accent); }
+  .drop input { display:none; }
+  #preview { display:none; max-height:340px; max-width:100%; border-radius:10px; margin:0 auto; }
+  .shirts { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+  .shirt { border:2px solid var(--line); border-radius:12px; padding:6px; background:#fff; cursor:pointer; text-align:center; font:inherit; color:inherit; }
+  .shirt img { width:100%; height:130px; object-fit:contain; display:block; }
+  .shirt[aria-pressed="true"] { border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,75,255,.15); }
+  button.go { width:100%; padding:14px; font:600 17px inherit; border:0; border-radius:12px; background:var(--accent); color:#fff; cursor:pointer; }
+  button.go:disabled { background:#b8c3ff; cursor:not-allowed; }
+  button.ghost { padding:12px 18px; font:600 15px inherit; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
+  .problem { border-left:4px solid var(--bad); background:#fdf1f0; padding:10px 12px; border-radius:6px; margin:8px 0; }
+  .spinner { width:44px; height:44px; border:5px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin 1s linear infinite; margin:8px auto 16px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .center { text-align:center; }
+  .mute { color:var(--mute); font-size:14px; }
+  #result { max-width:100%; border-radius:12px; border:1px solid var(--line); }
+  .row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+  .ailine { background:#eef2ff; border-radius:8px; padding:8px 12px; font-size:14px; }
+  .hidden { display:none !important; }
+  .notice { font-size:13px; color:var(--mute); margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Try it on</h1>
+  <p class="lead">Pick an item, we tell you what photo to take, and you see how it looks on you.</p>
+
+  <!-- Step screen -->
+  <div id="screen-form">
+    <section>
+      <h2>1. Pick an item</h2>
+      <div class="shirts" id="shirts" role="group" aria-label="Items"></div>
+    </section>
+
+    <section id="guide" class="hidden" aria-live="polite">
+      <h2>2. Your photo: <span id="guide-part"></span></h2>
+      <p id="guide-headline"></p>
+      <p class="ailine hidden" id="guide-ai"></p>
+      <ul class="tips" id="tips"></ul>
+      <p></p>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <span id="drop-text">Tap to choose a photo</span>
+      </label>
+      <p class="center"><img id="preview" alt="Your photo"></p>
+    </section>
+
+    <section id="problems" class="hidden" aria-live="polite">
+      <h2>We can't use this photo yet</h2>
+      <div id="problem-list"></div>
+      <p class="mute">Retake the photo with these tips, then choose it again.</p>
+    </section>
+
+    <button class="go" id="go" disabled>Try on</button>
+    <p class="notice">Your photo is only used to make this preview and is deleted within an hour.</p>
+  </div>
+
+  <!-- Waiting screen -->
+  <section id="screen-wait" class="center hidden" aria-live="polite">
+    <div class="spinner"></div>
+    <h2>Preparing your preview</h2>
+    <p id="wait-line">Starting up…</p>
+    <p class="mute" id="wait-sub">This demo runs on a free GPU, so it takes about 5 minutes. Please keep this page open.</p>
+  </section>
+
+  <!-- Result screen -->
+  <section id="screen-result" class="center hidden">
+    <h2>Your preview</h2>
+    <img id="result" alt="Your try-on result">
+    <div class="row">
+      <a class="ghost" id="download" href="#" download="tryon-result.png">Download</a>
+      <button class="ghost" id="again">Try another</button>
+    </div>
+  </section>
+
+  <section id="screen-error" class="hidden">
+    <h2>Something went wrong</h2>
+    <p id="error-text"></p>
+    <button class="ghost" id="error-back">Back</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let chosenFile = null, chosenShirt = null, pollTimer = null, tick = null;
+
+function show(id) {
+  for (const s of ["screen-form", "screen-wait", "screen-result", "screen-error"]) $(s).classList.toggle("hidden", s !== id);
+  window.scrollTo(0, 0);
+}
+function refreshButton() { $("go").disabled = !(chosenFile && chosenShirt); }
+
+fetch("/api/garments").then(r => r.json()).then(list => {
+  list.forEach(g => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "shirt"; b.setAttribute("aria-pressed", "false"); b.dataset.id = g.id;
+    const img = document.createElement("img"); img.src = g.image; img.alt = g.name;
+    const label = document.createElement("div"); label.textContent = g.name;
+    const part = document.createElement("div"); part.className = "mute"; part.textContent = g.part;
+    b.append(img, label, part);
+    b.onclick = () => pickItem(g.id, b);
+    $("shirts").append(b);
+  });
+});
+
+async function pickItem(id, button) {
+  chosenShirt = id;
+  document.querySelectorAll(".shirt").forEach(x => x.setAttribute("aria-pressed", String(x === button)));
+  $("problems").classList.add("hidden");
+  const g = await fetch("/api/guide/" + id).then(r => r.json());
+  $("guide-part").textContent = g.part;
+  $("guide-headline").textContent = g.headline;
+  $("guide-ai").textContent = g.ai || "";
+  $("guide-ai").classList.toggle("hidden", !g.ai);
+  $("tips").innerHTML = "";
+  g.tips.forEach(x => { const li = document.createElement("li"); li.textContent = x; $("tips").append(li); });
+  $("guide").classList.remove("hidden");
+  $("guide").scrollIntoView({ behavior: "smooth" });
+  refreshButton();
+}
+
+$("file").onchange = e => {
+  chosenFile = e.target.files[0] || null;
+  $("problems").classList.add("hidden");
+  if (chosenFile) {
+    $("preview").src = URL.createObjectURL(chosenFile);
+    $("preview").style.display = "block";
+    $("drop-text").textContent = "Choose a different photo";
+  }
+  refreshButton();
+};
+
+$("go").onclick = async () => {
+  $("go").disabled = true;
+  $("problems").classList.add("hidden");
+  const fd = new FormData();
+  fd.append("photo", chosenFile);
+  fd.append("garment", chosenShirt);
+  let res, body;
+  try {
+    res = await fetch("/api/tryon", { method: "POST", body: fd });
+    body = await res.json().catch(() => ({}));
+  } catch (e) {
+    return fail("We couldn't reach the server. Is the demo running? Try again in a minute.");
+  }
+  if (res.status === 422) {
+    const list = $("problem-list"); list.innerHTML = "";
+    (body.problems || []).forEach(p => { const d = document.createElement("div"); d.className = "problem"; d.textContent = p; list.append(d); });
+    $("problems").classList.remove("hidden");
+    $("problems").scrollIntoView({ behavior: "smooth" });
+    refreshButton();
+    return;
+  }
+  if (!res.ok) return fail(body.detail || "The server returned an error.");
+  waitFor(body.job_id);
+};
+
+function fail(msg) { clearInterval(pollTimer); clearInterval(tick); $("error-text").textContent = msg; show("screen-error"); }
+
+function waitFor(jobId) {
+  show("screen-wait");
+  const start = Date.now();
+  const clock = () => { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  $("wait-line").textContent = "Starting up… 0:00";
+  let info = "Starting up";
+  tick = setInterval(() => { $("wait-line").textContent = info + " · " + clock(); }, 1000);
+  pollTimer = setInterval(async () => {
+    try {
+      const r = await fetch("/api/status/" + jobId);
+      const s = await r.json();
+      if (!r.ok) return fail(s.detail || "That job expired. Please try again.");
+      if (s.state === "queued") info = s.model === "loading" ? "Warming up the GPU" : s.ahead ? `In line (${s.ahead} ahead of you)` : "Starting";
+      if (s.state === "running") info = "Making your preview";
+      if (s.state === "error") return fail(s.error);
+      if (s.state === "done") {
+        clearInterval(pollTimer); clearInterval(tick);
+        $("result").src = "/api/result/" + jobId + "?t=" + Date.now();
+        $("download").href = "/api/result/" + jobId + "?download=1";
+        show("screen-result");
+      }
+    } catch (e) { /* keep trying, the connection may blip */ }
+  }, 3000);
+}
+
+$("again").onclick = () => { show("screen-form"); refreshButton(); };
+$("error-back").onclick = () => { show("screen-form"); refreshButton(); };
+</script>
+</body>
+</html>

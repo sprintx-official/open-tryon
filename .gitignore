@@ -1,0 +1,15 @@
+.venv/
+third_party/
+models/
+__pycache__/
+.env
+node_modules/
+/package.json
+/package-lock.json
+.pytest_cache/
+.DS_Store
+*.zip
+outputs_leffa/
+dist/
+*.tsbuildinfo
+dist-tsc/

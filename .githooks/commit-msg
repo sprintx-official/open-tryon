@@ -1,0 +1,6 @@
+#!/bin/sh
+msg="$(head -1 "$1")"
+echo "$msg" | grep -Eq '^(feat|fix|docs|style|refactor|test|chore|ci|build|perf)(\([a-z0-9-]+\))?: .{1,60}$' || {
+  echo "Commit message must look like: type: short message   (types: feat fix docs style refactor test chore ci build perf, max 60 chars after the colon)"
+  exit 1
+}
