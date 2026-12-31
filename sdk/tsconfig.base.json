@@ -41,6 +41,9 @@
       ],
       "@open-tryon/openrouter": [
         "./packages/openrouter/src/index.ts"
+      ],
+      "@open-tryon/shopify": [
+        "./packages/shopify/src/index.ts"
       ]
     }
   }

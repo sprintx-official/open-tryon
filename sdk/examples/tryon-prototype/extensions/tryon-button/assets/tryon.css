@@ -1,0 +1,12 @@
+.tryon { margin: 16px 0; font: inherit; }
+.tryon__open, .tryon__go, .tryon__download {
+  display: inline-block; padding: 12px 20px; border: 0; border-radius: 8px;
+  background: #111; color: #fff; font: inherit; cursor: pointer; text-decoration: none;
+}
+.tryon__go:disabled { opacity: .45; cursor: not-allowed; }
+.tryon__panel { margin-top: 12px; padding: 16px; border: 1px solid #ddd; border-radius: 12px; max-width: 420px; }
+.tryon__panel > * + * { margin-top: 12px; }
+.tryon__preview, .tryon__result img { display: block; max-width: 100%; height: auto; max-height: 360px; width: auto; border-radius: 8px; }
+.tryon__error { padding: 10px 12px; border-radius: 8px; background: #fdecec; color: #8a1c1c; }
+.tryon__wait, .tryon__note, .tryon__tip { font-size: 14px; color: #555; }
+.tryon [hidden] { display: none !important; }

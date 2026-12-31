@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "d91ab62e4c8da3163d925cb3a27f3d44"
+name = "tryon-prototype"
+application_url = "https://tryon-prototype.example.com"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_app_proxy"
+
+[webhooks]
+api_version = "2027-01"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[app_proxy]
+url = "/proxy"
+subpath = "tryon"
+prefix = "apps"
+
+[auth]
+redirect_urls = [ "https://tryon-prototype.example.com/api/auth" ]
+
+[build]
+automatically_update_urls_on_dev = true
