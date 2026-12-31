@@ -4,7 +4,7 @@ Virtual try-on web page behind a swappable provider. Python, FastAPI, one HTML p
 
 ## SDK (`sdk/`)
 
-TypeScript, pnpm workspace, packages `core`, `openai` (provider #1), `gemini`, `openrouter`, `express`, `next`, `nestjs`. Same rules as above: one provider contract, each provider owns its key, tests use a fake `fetch` and never call a real API. `cd sdk && pnpm check` before saying work is done. Never publish to npm: releases follow `sdk/docs/publishing.md` with a human approval. Claude cannot generate images, so there is no Claude provider (ADR 0002).
+TypeScript, pnpm workspace, packages `core`, `openai` (provider #1), `gemini`, `openrouter`, `shopify` (prototype), `express`, `next`, `nestjs`. Same rules as above: one provider contract, each provider owns its key, tests use a fake `fetch` and never call a real API. `cd sdk && pnpm check` before saying work is done. Never publish to npm: releases follow `sdk/docs/publishing.md` with a human approval. Claude cannot generate images, so there is no Claude provider (ADR 0002).
 
 ## Layout
 

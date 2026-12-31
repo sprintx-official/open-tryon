@@ -10,6 +10,7 @@ TypeScript SDK for virtual try-on. A shopper picks a product, uploads a photo, a
 | [`@open-tryon/openai`](packages/openai) | **Provider #1:** OpenAI image provider |
 | [`@open-tryon/gemini`](packages/gemini) | Gemini / Nano Banana provider |
 | [`@open-tryon/openrouter`](packages/openrouter) | OpenRouter: many image models with one key |
+| [`@open-tryon/shopify`](packages/shopify) | Shopify helpers: proxy signature check, product photos, per-store settings (prototype) |
 | [`@open-tryon/express`](packages/express) | Express router |
 | [`@open-tryon/next`](packages/next) | Next.js App Router route handlers |
 | [`@open-tryon/nestjs`](packages/nestjs) | NestJS module |
@@ -56,7 +57,7 @@ TRYON_PROVIDER=gemini GEMINI_API_KEY=... node examples/express-example/server.mj
 TRYON_PROVIDER=openrouter OPENROUTER_API_KEY=... OPENROUTER_MODEL=qwen/qwen-image-2.1-turbo node examples/express-example/server.mjs
 ```
 
-More: [providers](docs/providers.md) · [Express, Next.js, NestJS](docs/adapters.md) · [security](docs/security.md) · [publishing](docs/publishing.md) · [decisions](docs/adr).
+More: [providers](docs/providers.md) · [Express, Next.js, NestJS](docs/adapters.md) · [Shopify prototype](docs/shopify-prototype.md) · [security](docs/security.md) · [publishing](docs/publishing.md) · [decisions](docs/adr).
 
 ## Develop
 

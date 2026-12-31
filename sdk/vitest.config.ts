@@ -10,6 +10,7 @@ export default defineConfig({
       "@open-tryon/gemini": src("gemini"),
       "@open-tryon/openai": src("openai"),
       "@open-tryon/openrouter": src("openrouter"),
+      "@open-tryon/shopify": src("shopify"),
       "@open-tryon/express": src("express"),
       "@open-tryon/next": src("next"),
       "@open-tryon/nestjs": src("nestjs"),

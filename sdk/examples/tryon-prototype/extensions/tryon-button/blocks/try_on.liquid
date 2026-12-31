@@ -1,0 +1,46 @@
+{%- assign tryon_product = block.settings.product | default: product -%}
+<div
+  class="tryon"
+  data-tryon
+  data-product-id="{{ tryon_product.id }}"
+  data-endpoint="/apps/tryon/tryon"
+  data-status-endpoint="/apps/tryon/status"
+  {{ block.shopify_attributes }}
+>
+  <button type="button" class="tryon__open" data-tryon-open>{{ block.settings.button_label }}</button>
+
+  <div class="tryon__panel" data-tryon-panel hidden>
+    <p class="tryon__tip">{{ block.settings.tip }}</p>
+    <input type="file" class="tryon__file" data-tryon-file accept="image/jpeg,image/png,image/webp" aria-label="Your photo">
+    <img class="tryon__preview" data-tryon-preview alt="Your photo" width="360" height="480" hidden>
+    <button type="button" class="tryon__go" data-tryon-go disabled>Try on</button>
+    <p class="tryon__error" data-tryon-error role="alert" hidden></p>
+    <p class="tryon__wait" data-tryon-wait aria-live="polite" hidden>Preparing your preview&hellip; this can take up to a minute.</p>
+    <div class="tryon__result" data-tryon-result hidden>
+      <img data-tryon-out alt="You wearing {{ tryon_product.title | escape }}" width="360" height="480">
+      <a class="tryon__download" data-tryon-download download="tryon-result">Download</a>
+    </div>
+    <p class="tryon__note">Your photo is sent to an AI service only to make this preview. We do not keep it.</p>
+  </div>
+</div>
+
+{{ 'tryon.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tryon.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Try it on",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "autofill": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Try it on" },
+    {
+      "type": "text",
+      "id": "tip",
+      "label": "Photo tip",
+      "default": "Use a photo of yourself, standing and facing the camera, in good light."
+    }
+  ]
+}
+{% endschema %}

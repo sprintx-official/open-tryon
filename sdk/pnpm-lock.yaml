@@ -284,6 +284,12 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/shopify:
+    devDependencies:
+      '@open-tryon/core':
+        specifier: workspace:*
+        version: link:../core
+
 packages:
 
   '@borewit/text-codec@1.0.0':
