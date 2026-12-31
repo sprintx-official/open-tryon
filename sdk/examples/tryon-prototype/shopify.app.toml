@@ -2,7 +2,7 @@
 
 client_id = "d91ab62e4c8da3163d925cb3a27f3d44"
 name = "tryon-prototype"
-application_url = "https://tryon-prototype.example.com"
+application_url = "https://ntex5irppadrshwfi1e9ctp8.152.53.228.157.sslip.io"
 embedded = true
 
 [access_scopes]
@@ -26,7 +26,7 @@ subpath = "tryon"
 prefix = "apps"
 
 [auth]
-redirect_urls = [ "https://tryon-prototype.example.com/api/auth" ]
+redirect_urls = [ "https://ntex5irppadrshwfi1e9ctp8.152.53.228.157.sslip.io/api/auth" ]
 
 [build]
 automatically_update_urls_on_dev = true
