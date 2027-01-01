@@ -6,6 +6,6 @@
 
 **Rules.** Every proxy request is verified with Shopify's signature before anything else. Product photos are downloaded only from `cdn.shopify.com` over https. Tokens and keys are encrypted at rest and never returned or logged. Try-ons are limited per store.
 
-**Costs.** We hold store owners' keys (a security duty), and we host an always-on server. See `docs/shopify-prototype.md`.
+**Costs.** We hold store owners' keys (a security duty), and we host an always-on server. See `examples/tryon-prototype/README.md`.
 
 **Revisit when.** We decide to charge per try-on and pay OpenAI ourselves (needs billing and stronger abuse control).

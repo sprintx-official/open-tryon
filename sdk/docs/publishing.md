@@ -5,7 +5,7 @@ Nothing is published yet. Nobody publishes from a laptop and nothing publishes b
 ## Decide first
 
 - [ ] **npm scope.** The packages are named `@open-tryon/*` as a placeholder. Create the npm organisation (or rename in every `package.json`, import and doc).
-- [ ] **Licence.** `package.json` says `MIT` as a placeholder and the repo has no `LICENSE` file. Pick the licence, add `LICENSE` at the repo root and copy it into each package.
+- [x] **Licence.** MIT. `LICENSE` is at the repo root and in each package.
 - [ ] **Repository URL** in each `package.json` (`repository`) is correct.
 
 ## One-time setup

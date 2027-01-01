@@ -41,3 +41,7 @@ See [docs/architecture.md](docs/architecture.md).
 ## Workflow and safety
 
 Run `scripts/setup_hooks.sh` once. Branch names, commit messages, a secret and suspicious-code scan, and the tests are checked automatically (locally by hooks, on GitHub by CI). PRs need 1 approval and are never auto-merged. Details: [CLAUDE.md](CLAUDE.md), [docs/repository-settings.md](docs/repository-settings.md).
+
+## License
+
+The code is under the [MIT License](LICENSE). The sample photos are from Unsplash, under the [Unsplash License](https://unsplash.com/license): see [inputs/SOURCES.md](inputs/SOURCES.md).

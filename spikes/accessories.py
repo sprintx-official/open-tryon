@@ -1,7 +1,7 @@
 """Place glasses or a cap on a face. A flat 2D overlay, not an AI model.
 
-    .venv/bin/python spikes/accessories.py glasses inputs/person/02_warm_wall_man.jpg
-    .venv/bin/python spikes/accessories.py cap inputs/person/02_warm_wall_man.jpg
+    .venv/bin/python spikes/accessories.py glasses inputs/person/02_warm_wall.jpg
+    .venv/bin/python spikes/accessories.py cap inputs/person/02_warm_wall.jpg
 
 It suits front-facing photos. Turned or tilted heads will look wrong.
 """
