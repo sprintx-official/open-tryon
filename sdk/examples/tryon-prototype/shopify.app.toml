@@ -1,8 +1,9 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "d91ab62e4c8da3163d925cb3a27f3d44"
+# Placeholders. Put your own app's values in shopify.app.<name>.toml, which git ignores (see README.md).
+client_id = ""
 name = "tryon-prototype"
-application_url = "https://ntex5irppadrshwfi1e9ctp8.152.53.228.157.sslip.io"
+application_url = "https://example.com"
 embedded = true
 
 [access_scopes]
@@ -26,7 +27,7 @@ subpath = "tryon"
 prefix = "apps"
 
 [auth]
-redirect_urls = [ "https://ntex5irppadrshwfi1e9ctp8.152.53.228.157.sslip.io/api/auth" ]
+redirect_urls = [ "https://example.com/api/auth" ]
 
 [build]
 automatically_update_urls_on_dev = true

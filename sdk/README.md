@@ -57,7 +57,7 @@ TRYON_PROVIDER=gemini GEMINI_API_KEY=... node examples/express-example/server.mj
 TRYON_PROVIDER=openrouter OPENROUTER_API_KEY=... OPENROUTER_MODEL=qwen/qwen-image-2.1-turbo node examples/express-example/server.mjs
 ```
 
-More: [providers](docs/providers.md) · [Express, Next.js, NestJS](docs/adapters.md) · [Shopify prototype](docs/shopify-prototype.md) · [security](docs/security.md) · [publishing](docs/publishing.md) · [decisions](docs/adr).
+More: [providers](docs/providers.md) · [Express, Next.js, NestJS](docs/adapters.md) · [Shopify example app](examples/tryon-prototype/README.md) · [security](docs/security.md) · [publishing](docs/publishing.md) · [decisions](docs/adr).
 
 ## Develop
 

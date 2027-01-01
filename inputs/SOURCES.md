@@ -1,17 +1,17 @@
 # Test image sources
 
-All from Unsplash, under the [Unsplash License](https://unsplash.com/license). Used for internal quality testing only.
+All from Unsplash, under the [Unsplash License](https://unsplash.com/license). Used only for testing result quality. Files are named by scene.
 
-- `person/01_studio_slim_man.jpg`: Minimalism, https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-and-black-pants-1_19E6-l9ng
-- `person/02_warm_wall_man.jpg`: behrouz sasani, https://unsplash.com/photos/man-in-yellow-crew-neck-t-shirt-and-black-denim-jeans-standing-beside-white-wall-cEnSr1WRHUY
-- `person/03_city_daylight_man.jpg`: sobhan joodi, https://unsplash.com/photos/man-wearing-white-crew-neck-t-shirt-iun3EnrZKxI
-- `person/04_street_woman_full.jpg`: Mirella Chinen, https://unsplash.com/photos/woman-wearing-black-v-neck-shirt-and-blue-shorts-standing-on-gray-concrete-road-u73veL8JTbk
-- `person/05_outdoor_plus_woman.jpg`: Houcine Ncib, https://unsplash.com/photos/woman-standing-beside-trees-2Qg42qfZpRo
-- `person/06_grey_backdrop_plus_man.jpg`: Amir Abbaspoor, https://unsplash.com/photos/a-man-with-a-beard-wearing-a-white-shirt-UIjwbYTJsTs
-- `person/07_overcast_plus_full.jpg`: kabita Darlami, https://unsplash.com/photos/a-man-standing-in-the-grass-with-his-hands-on-his-hips-HDE_k0SlSLw
-- `person/08_indoor_lamp_woman.jpg`: Gama. Films, https://unsplash.com/photos/woman-in-black-t-shirt-sitting-on-bed-pE1rUtpBmhU
-- `person/09_sunlight_older_man.jpg`: Antreina Stone, https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-VtZEhxeWHA8
-- `person/10_night_street_man.jpg`: César O'neill, https://unsplash.com/photos/young-man-on-a-dark-street-with-blurred-vehicle-lights-SyLhxLGmluo
+- `person/01_studio.jpg`: Minimalism, https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-and-black-pants-1_19E6-l9ng
+- `person/02_warm_wall.jpg`: behrouz sasani, https://unsplash.com/photos/man-in-yellow-crew-neck-t-shirt-and-black-denim-jeans-standing-beside-white-wall-cEnSr1WRHUY
+- `person/03_city_daylight.jpg`: sobhan joodi, https://unsplash.com/photos/man-wearing-white-crew-neck-t-shirt-iun3EnrZKxI
+- `person/04_street_full.jpg`: Mirella Chinen, https://unsplash.com/photos/woman-wearing-black-v-neck-shirt-and-blue-shorts-standing-on-gray-concrete-road-u73veL8JTbk
+- `person/05_outdoor.jpg`: Houcine Ncib, https://unsplash.com/photos/woman-standing-beside-trees-2Qg42qfZpRo
+- `person/06_grey_backdrop.jpg`: Amir Abbaspoor, https://unsplash.com/photos/a-man-with-a-beard-wearing-a-white-shirt-UIjwbYTJsTs
+- `person/07_overcast_full.jpg`: kabita Darlami, https://unsplash.com/photos/a-man-standing-in-the-grass-with-his-hands-on-his-hips-HDE_k0SlSLw
+- `person/08_indoor_lamp.jpg`: Gama. Films, https://unsplash.com/photos/woman-in-black-t-shirt-sitting-on-bed-pE1rUtpBmhU
+- `person/09_sunlight.jpg`: Antreina Stone, https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-VtZEhxeWHA8
+- `person/10_night_street.jpg`: César O'neill, https://unsplash.com/photos/young-man-on-a-dark-street-with-blurred-vehicle-lights-SyLhxLGmluo
 - `garment/white_tshirt.jpg`: Jonathan Mattson, https://unsplash.com/photos/a-white-t-shirt-hanging-on-a-white-wall-fiA7sq2PdnQ
 - `garment/black_tshirt.jpg`: Or Hakim, https://unsplash.com/photos/a-black-and-blue-shirt-on-a-swinger-9cm19kj-8M0
 - `garment/plaid_shirt.jpg`: Caio Coelho, https://unsplash.com/photos/black-and-gray-checkered-dress-shirt-xFmXLq_KJxg
